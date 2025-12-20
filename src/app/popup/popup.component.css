@@ -20,7 +20,7 @@
 .popup-header {
   background: var(--dark-purple);
   color: var(--text-primary);
-  padding: 20px;
+  padding: 5px;
   text-align: center;
   position: relative;
   border-bottom: 2px solid var(--primary-purple);
@@ -36,7 +36,7 @@
 
 .status-indicator {
   position: absolute;
-  top: 20px;
+  top: 10px;
   right: 20px;
   width: 10px;
   height: 10px;
@@ -51,7 +51,7 @@
 
 /* Content */
 .popup-content {
-  padding: 20px;
+  padding: 10px;
   background-color: var(--bg-card);
 }
 
