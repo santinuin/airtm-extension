@@ -149,6 +149,30 @@
           Estado
         </button>
       </div>
+
+      <!-- Lista de configuraciones -->
+      @if (configurations.length > 0) {
+        <div class="configurations-list">
+          <h3 class="list-title">Filtros Agregados ({{ configurations.length }})</h3>
+          @for (config of configurations; track config.id) {
+            <div class="config-item">
+              <div class="config-info">
+                <span class="config-type">{{ config.tipo }}</span>
+                <span class="config-processor">{{ config.procesador }}</span>
+                <span class="config-range">{{ config.desde }} - {{ config.hasta }}</span>
+              </div>
+              <button 
+                type="button" 
+                class="btn-remove" 
+                (click)="removeConfiguration(config.id)"
+                title="Eliminar"
+              >
+                ×
+              </button>
+            </div>
+          }
+        </div>
+      }
     </form>
   </main>
 </div>

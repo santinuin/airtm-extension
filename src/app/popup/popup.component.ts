@@ -18,6 +18,7 @@ interface Processor {
 export class PopupComponent implements OnInit {
   botForm!: FormGroup;
   isActive = false;
+  configurations: any[] = [];
 
   tipos = ['RETIRO', 'DEPOSITO'];
 
@@ -113,12 +114,24 @@ export class PopupComponent implements OnInit {
 
   addConfiguration(): void {
     if (this.botForm.valid) {
-      const config = this.botForm.value;
+      const config = { ...this.botForm.value, id: Date.now() };
+      this.configurations.push(config);
       console.log('Nueva configuración:', config);
-      // Aquí irá la lógica para guardar la configuración
+      // Reset campos específicos después de agregar
+      this.botForm.patchValue({
+        desde: '',
+        hasta: '',
+        rating: '0',
+        operaciones: '0',
+        verificado: ''
+      });
     } else {
       console.log('Formulario inválido');
     }
+  }
+
+  removeConfiguration(id: number): void {
+    this.configurations = this.configurations.filter(config => config.id !== id);
   }
 
   sendData(): void {
