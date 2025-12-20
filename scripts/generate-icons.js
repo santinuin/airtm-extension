@@ -12,15 +12,15 @@ const iconsDir = path.join(__dirname, '../public/icons');
 
 async function generateIcons() {
   console.log('📦 Generating icons from favicon.svg...');
-  
+
   // Create icons directory if it doesn't exist
   if (!existsSync(iconsDir)) {
     await mkdir(iconsDir, { recursive: true });
   }
-  
+
   // Read SVG file
   const svgBuffer = await readFile(svgPath);
-  
+
   // Generate PNG icons for each size
   for (const size of sizes) {
     const outputPath = path.join(iconsDir, `${size}.png`);
@@ -30,7 +30,7 @@ async function generateIcons() {
       .toFile(outputPath);
     console.log(`✓ Generated ${size}x${size} icon`);
   }
-  
+
   console.log('✅ All icons generated successfully!');
 }
 
