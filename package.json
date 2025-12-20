@@ -1,5 +1,5 @@
 {
-  "name": "angular-web-extension",
+  "name": "airtm-bot",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
@@ -38,6 +38,7 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "nodemon": "^3.1.7",
+    "sharp": "^0.34.5",
     "typescript": "~5.5.2",
     "vite": "^7.3.0",
     "wait-on": "^8.0.1",
