@@ -1,10 +1,11 @@
 {
   "name": "angular-web-extension",
   "version": "0.0.0",
+  "type": "module",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build && webpack --config webpack.config.js --mode production",
+    "build": "ng build && vite build",
     "watch:firefox": "concurrently \"nodemon\"  \"wait-on ./dist/angular-web-extension/browser/manifest.json && web-ext run --target firefox-desktop --source-dir ./dist/angular-web-extension/browser\"",
     "watch:chrome": "concurrently \"nodemon\" \"wait-on ./dist/angular-web-extension/browser/manifest.json && web-ext run --target chromium --source-dir ./dist/angular-web-extension/browser\"",
     "test": "ng test"
@@ -37,12 +38,10 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "nodemon": "^3.1.7",
-    "ts-loader": "^9.5.1",
     "typescript": "~5.5.2",
+    "vite": "^7.3.0",
     "wait-on": "^8.0.1",
     "web-ext": "^8.3.0",
-    "webextension-polyfill": "^0.12.0",
-    "webpack": "^5.95.0",
-    "webpack-cli": "^5.1.4"
+    "webextension-polyfill": "^0.12.0"
   }
 }
