@@ -1,9 +1,154 @@
 <div class="popup-container">
   <header class="popup-header">
     <h1>Airtm Bot</h1>
+    <div class="status-indicator" [class.active]="isActive"></div>
   </header>
 
   <main class="popup-content">
-    <p>Welcome to Airtm Bot Extension!</p>
+    <form [formGroup]="botForm" class="bot-form">
+      <!-- Cuenta -->
+      <div class="form-group">
+        <label for="cuenta">Cuenta</label>
+        <input 
+          id="cuenta" 
+          type="text" 
+          formControlName="cuenta"
+          placeholder="Ingrese su cuenta"
+          class="form-control"
+        />
+      </div>
+
+      <!-- Botones de control -->
+      <div class="button-group">
+        <button 
+          type="button" 
+          class="btn" 
+          [class.btn-danger]="isActive"
+          [class.btn-success]="!isActive"
+          (click)="toggleBot()"
+        >
+          {{ isActive ? 'Apagar' : 'Encender' }}
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-secondary" 
+          (click)="resetForm()"
+        >
+          Reset
+        </button>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Tipo y Procesador -->
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label for="tipo">Tipo</label>
+          <select id="tipo" formControlName="tipo" class="form-control">
+            @for (tipo of tipos; track tipo) {
+              <option [value]="tipo">{{ tipo }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group flex-2">
+          <label for="procesador">Procesador</label>
+          <select id="procesador" formControlName="procesador" class="form-control">
+            <option value="">Seleccione...</option>
+            @for (proc of procesadores; track proc.value) {
+              @if (proc.isHeader) {
+                <option [value]="proc.value" disabled>{{ proc.label }}</option>
+              } @else {
+                <option [value]="proc.value">{{ proc.label }}</option>
+              }
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- Rangos y filtros -->
+      <div class="filters-container">
+        <div class="form-group small">
+          <label for="desde">Desde</label>
+          <input 
+            id="desde" 
+            type="text" 
+            formControlName="desde"
+            placeholder="0"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group small">
+          <label for="hasta">Hasta</label>
+          <input 
+            id="hasta" 
+            type="text" 
+            formControlName="hasta"
+            placeholder="0"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group small">
+          <label for="rating">Rating</label>
+          <input 
+            id="rating" 
+            type="text" 
+            formControlName="rating"
+            maxlength="3"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group small">
+          <label for="operaciones">Oper</label>
+          <input 
+            id="operaciones" 
+            type="text" 
+            formControlName="operaciones"
+            maxlength="3"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group small">
+          <label for="verificado">Verif</label>
+          <input 
+            id="verificado" 
+            type="text" 
+            formControlName="verificado"
+            maxlength="3"
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="action-buttons">
+        <button 
+          type="button" 
+          class="btn btn-primary" 
+          (click)="addConfiguration()"
+          [disabled]="!botForm.valid"
+        >
+          Agregar
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-accent" 
+          (click)="sendData()"
+        >
+          Enviar
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-info" 
+          (click)="checkStatus()"
+        >
+          Estado
+        </button>
+      </div>
+    </form>
   </main>
 </div>
