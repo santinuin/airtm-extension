@@ -9,7 +9,7 @@
 }
 
 .popup-container {
-  width: 400px;
+  width: 350px;
   max-height: 600px;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   overflow-y: auto;
@@ -40,6 +40,7 @@
   right: 20px;
   width: 10px;
   height: 10px;
+  border-radius: 50%;
   background-color: #ef4444;
   transition: background-color 0.3s;
 }
@@ -84,7 +85,16 @@
   background-color: var(--bg-dark);
   color: var(--text-primary);
   font-weight: 500;
+}
 
+input.form-control {
+  padding: 0 2.5px;
+}
+
+select.form-control {
+  padding: 0 5px;
+  cursor: pointer;
+  height: 23.2px;
 }
 
 .form-control:focus {
@@ -96,10 +106,6 @@
   background-color: #1f1f23;
   cursor: not-allowed;
   color: var(--text-secondary);
-}
-
-select.form-control {
-  cursor: pointer;
 }
 
 select.form-control option {
@@ -127,6 +133,11 @@ select.form-control option {
   gap: 5px;
 }
 
+.form-group.small {
+  flex: 1;
+  min-width: 0;
+}
+
 .form-group.small label {
   font-size: 9px;
 }
@@ -136,7 +147,7 @@ select.form-control option {
   height: 20px;
   line-height: 1.4;
   text-align: center;
-  width: 60px;
+  max-width: 100%;
 }
 
 /* Buttons */
@@ -153,7 +164,7 @@ select.form-control option {
 
 .btn {
   flex: 1;
-  padding: 11px 18px;
+  padding: 4px 18px;
   border: none;
   font-size: 12px;
   font-weight: 700;
